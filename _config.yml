@@ -1,0 +1,18 @@
+title: 硬件 PM 成长手册
+description: 一位硬件产品经理的成长手册：复盘方法、上手 SOP、IPD 框架、技术全景、工具箱与职业思考。
+baseurl: /hardware-pm-playbook
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+collections:
+  notes:
+    output: false
+defaults:
+  - scope: {path: "pages"}
+    values: {layout: page, permalink: "/:basename:output_ext"}
+  - scope: {path: "pages/index.md"}
+    values: {layout: home}
+  - scope: {path: "pages/notes.md"}
+    values: {layout: notes}
+exclude: [README.md, .pages.yml, Gemfile, Gemfile.lock]

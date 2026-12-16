@@ -1,0 +1,66 @@
+media:
+  input: assets/img
+  output: /hardware-pm-playbook/assets/img
+content:
+  - name: notes
+    label: 心得卡片
+    type: collection
+    path: _notes
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, tag, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+      - name: tag
+        label: 分类
+        type: select
+        options:
+          values: [复盘, 方法, 技术, 职业, 工具]
+      - name: body
+        label: 正文
+        type: rich-text
+  - name: pages
+    label: 页面
+    type: collection
+    path: pages
+    view:
+      fields: [title, nav, order]
+      primary: title
+      sort: [order]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: 页面大标题
+        type: string
+        required: true
+      - name: nav
+        label: 导航栏名称
+        type: string
+      - name: order
+        label: 排序（数字小的在前）
+        type: number
+      - name: eyebrow
+        label: 标题上方的小字
+        type: string
+      - name: lede
+        label: 导语
+        type: text
+      - name: summary
+        label: 首页卡片简介（留空则不在首页显示）
+        type: text
+      - name: body
+        label: 正文
+        type: rich-text

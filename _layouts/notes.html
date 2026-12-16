@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{{ content }}
+{%- assign notes = site.notes | sort: "date" | reverse -%}
+<div class="notes">
+{%- for n in notes -%}
+<article class="note-card">
+<div class="meta">{% if n.tag %}<span class="tag">{{ n.tag }}</span>{% endif %}{% if n.date %}<time>{{ n.date | date: "%Y-%m-%d" }}</time>{% endif %}</div>
+<h3>{{ n.title }}</h3>
+<div class="body">{{ n.content | markdownify }}</div>
+</article>
+{%- endfor -%}
+</div>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.nav == "首页" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.lede | default: site.description | strip_html | escape }}">
+<meta name="theme-color" content="#faf8f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}"></head><body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="top"><div class="top-in"><a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a><nav class="main" aria-label="主导航">
+{%- assign navpages = site.pages | where_exp: "p", "p.order != nil" | sort: "order" -%}
+{%- for p in navpages -%}
+{%- if p.layout == "notes" and site.notes.size == 0 -%}{%- continue -%}{%- endif -%}
+<a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.nav | default: p.title }}</a>
+{%- endfor -%}
+</nav></div></header>
+<main id="main">
+{% if page.eyebrow %}<div class="eyebrow">{{ page.eyebrow }}</div>{% endif %}
+<h1>{{ page.title }}</h1>
+{% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+<div class="toc" id="toc" hidden></div>
+{{ content }}
+</main>
+<footer><div class="in"><span>Irene Chen · 硬件产品经理 · 持续更新</span><a href="#main">回到顶部 ↑</a></div></footer>
+<script>
+{
+  const main = document.getElementById('main');
+  for (const t of main.querySelectorAll('table')) {
+    if (t.parentElement.classList.contains('tbl')) continue;
+    const w = document.createElement('div'); w.className = 'tbl';
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+  }
+  const hs = [...main.querySelectorAll('h2')];
+  const toc = document.getElementById('toc');
+  if (hs.length >= 3 && !main.querySelector('.cards.home')) {
+    hs.forEach((h, i) => {
+      if (!h.id) h.id = 's' + (i + 1);
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.split(/[：:]/)[0];
+      toc.appendChild(a);
+    });
+    toc.hidden = false;
+  }
+}
+</script>
+</body></html>

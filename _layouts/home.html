@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- assign navpages = site.pages | where_exp: "p", "p.order != nil" | sort: "order" -%}
+<div class="cards home">
+{%- assign n = 0 -%}
+{%- for p in navpages -%}
+{%- if p.summary == nil -%}{%- continue -%}{%- endif -%}
+{%- if p.layout == "notes" and site.notes.size == 0 -%}{%- continue -%}{%- endif -%}
+{%- assign n = n | plus: 1 -%}
+<a class="card" href="{{ p.url | relative_url }}"><div class="k">{% if n < 10 %}0{% endif %}{{ n }}</div><h3>{{ p.nav | default: p.title }}</h3><p>{{ p.summary }}</p></a>
+{%- endfor -%}
+</div>
+{{ content }}
