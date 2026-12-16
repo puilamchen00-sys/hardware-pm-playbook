@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工具箱 · 硬件 PM 成长手册</title><meta name="description" content="一位硬件产品经理的成长手册：复盘方法、上手 SOP、IPD 框架、技术全景、工具箱与职业思考。">
+<meta name="theme-color" content="#faf8f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="top"><div class="top-in"><a class="brand" href="index.html">硬件 PM 成长手册</a><nav class="main" aria-label="主导航"><a href="index.html">首页</a><a href="method.html">复盘方法</a><a href="sop.html">上手 SOP</a><a href="ipd.html">IPD 框架</a><a href="tech.html">技术全景</a><a href="toolbox.html" aria-current=page>工具箱</a><a href="career.html">职业思考</a></nav></div></header>
+<main id="main">
+<div class="eyebrow">05 · Toolbox</div>
+<h1>工具箱</h1>
+<p class="lede">六大能力域的方法、报告框架速查，以及用 AI 辅助工作的搭配。用实际工作练过一次就算掌握。</p>
+<div class="toc"><a href="#domains">六大能力域</a><a href="#reports">报告框架</a><a href="#software">软件语境工具</a><a href="#ai">AI 工作流</a></div>
+
+<h2 id="domains">六大能力域</h2>
+<div class="tbl"><table><thead><tr><th>能力域</th><th>工具</th><th>一句话</th></tr></thead><tbody>
+<tr><td>产业与商业</td><td>商业模式画布</td><td>一页纸想清楚产品怎么赚钱</td></tr>
+<tr><td></td><td>PESTEL</td><td>立项前扫一遍政策、关税、认证等硬约束</td></tr>
+<tr><td></td><td>深度品类研究</td><td>历史 → 经济 → 文化 → 技术 → 用户 → 竞品 → 进入策略</td></tr>
+<tr><td>市场与用户</td><td>场景分析</td><td>时间、地点、同时在做什么、被什么卡住</td></tr>
+<tr><td></td><td>人群分析</td><td>按行为和心理切分，不先贴年龄标签</td></tr>
+<tr><td></td><td>JTBD</td><td>当我在[场景]，我想要[任务]，这样我就能[利益]</td></tr>
+<tr><td></td><td>TAM-SAM-SOM</td><td>理论规模 → 可覆盖 → 现实能拿到</td></tr>
+<tr><td></td><td>白空间地图</td><td>两个维度画矩阵找空格</td></tr>
+<tr><td>产品定义</td><td>PD / PRD</td><td>把需求转译成模块化规格</td></tr>
+<tr><td></td><td>Kano 模型</td><td>基础型 / 期望型 / 兴奋型</td></tr>
+<tr><td></td><td>RICE / ICE</td><td>给需求打分排序</td></tr>
+<tr><td>供应链与成本</td><td>BOM 成本结构</td><td>拆到料号级别判断配置值不值得加</td></tr>
+<tr><td></td><td>双供应商策略</td><td>断供会不会卡死项目</td></tr>
+<tr><td></td><td>盈亏平衡分析</td><td>卖多少台能覆盖开发投入</td></tr>
+<tr><td>决策与风险</td><td>Pre-Mortem 预验尸</td><td>假设项目已失败，倒推原因</td></tr>
+<tr><td></td><td>反方视角</td><td>指定一个人正式唱反调</td></tr>
+<tr><td></td><td>最危险假设测试</td><td>先用最低成本验证最致命的那条假设</td></tr>
+<tr><td></td><td>Stage-Gate</td><td>前一关没过，后一关不启动</td></tr>
+<tr><td>呈现与协作</td><td>决策树可视化</td><td>被追问"如果……呢"能立刻指到分支</td></tr>
+<tr><td></td><td>多维表格 / 看板</td><td>持续更新的结构化数据与指标</td></tr></tbody></table></div>
+
+<h2 id="reports">九类报告框架速查</h2>
+<details><summary>产品线规划 / Roadmap</summary><p>用户反馈 → 场景解读 → 现有方案盘点 → 产品形态分类 → 每类定位（价格带 / 人群 / 差异点）→ 与现有矩阵的关系</p></details>
+<details><summary>深度品类调研</summary><p>历史沿革 → 经济条件 → 文化心理 → 技术演进 → 人群画像 → 竞品矩阵 → 机会点 → 进入策略</p></details>
+<details><summary>立项材料</summary><p>产品概述、市场容量、竞争环境、竞品对比、费用与盈亏平衡、ID / CMF、质量标准、上市计划、对标机、认证、关键器件、风险</p></details>
+<details><summary>竞品分析</summary><p>品类定义 → 全景矩阵 → 参数对比 → 定价与渠道 → 优劣势 → 对自己的启示</p></details>
+<details><summary>决策压力测试</summary><p>失败预演 → 红线检查 → 资源需求 → 自问清单 → 评审结论</p></details>
+<details><summary>PD / PRD</summary><p>General → Design → Display → Audio &amp; Video → Camera → 其他模块按品类扩展</p></details>
+<details><summary>盈亏平衡 / 商业分析</summary><p>成本结构 → 售价与毛利 → 固定与变动费用 → 平衡点销量 → 敏感性分析</p></details>
+<details><summary>市场进入策略</summary><p>定位陈述 → 渠道 → 定价 → 时间线 → 认证前置条件</p></details>
+<details><summary>需求池评审</summary><p>来源 → 问题定义（谁 + 场景 + 障碍）→ JTBD → 优先级 → 结论</p></details>
+
+<h2 id="software">软件语境的工具，硬件怎么借用</h2>
+<ul><li><b>MVP</b>：硬件不能先上粗糙版，改为用尽可能小的批量验证关键假设。</li>
+<li><b>北极星指标</b>：硬件反馈慢，可改用"客户全生命周期出货量"或"追单频次"。</li>
+<li><b>A/B 测试</b>：硬件难以同时跑多版本，接近小批量对照投放。</li></ul>
+
+<h2 id="ai">用 AI 辅助工作的搭配</h2>
+<p>先用分析类能力把结论理清，再落到页面上。下面是按场景的搭配思路（以 Claude 的 skill 为例）。</p>
+<div class="tbl"><table><thead><tr><th>场景</th><th>建议搭配</th></tr></thead><tbody>
+<tr><td>品类 / 市场洞察报告</td><td>行业全景 → 竞品简报 → 数据校验 → 做成幻灯片</td></tr>
+<tr><td>高层精简汇报</td><td>按受众写进展汇报 → 做成 2–3 页幻灯片</td></tr>
+<tr><td>新客户 / 新品类评估</td><td>深度调研 → 单个机会 go / no-go → 约束清单</td></tr>
+<tr><td>客户需求拆解</td><td>把"要功能"还原成问题 → 归纳需求 → 写规格</td></tr>
+<tr><td>原始数据处理</td><td>摸清数据 → 分析 → 校验 → 出图</td></tr>
+<tr><td>看不懂群聊或会议</td><td>按"术语 · 变化 · 我的待办"拆解，并沉淀进知识库</td></tr>
+<tr><td>目标与计划</td><td>写问题陈述 → 定义衡量成功的指标 → 排优先级</td></tr>
+<tr><td>想不出方案</td><td>从头走一遍问题定义，或找一个"陪练"做头脑风暴</td></tr></tbody></table></div>
+<p>经验：把自己反复做的流程写成专属 skill（比如汇报 PPT 流程、群聊解读），比用通用工具更省事、越用越准。</p>
+</main>
+<footer><div class="in"><span>Irene Chen · 硬件产品经理 · 持续更新</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body></html>
